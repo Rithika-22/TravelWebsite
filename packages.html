@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packages | TravelExplorer</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #f5f5f5;
+      background-color: #0a0a0f;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+      padding: 0.8rem 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+    }
+
+    .navbar-nav .nav-link {
+      color: #fff;
+      margin: 0 6px;
+      transition: color 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #00d4ff;
+    }
+
+    .btn-login {
+      background-color: #00d4ff;
+      color: #000;
+      font-weight: 500;
+      border-radius: 30px;
+      padding: 6px 16px;
+      transition: all 0.3s;
+      margin-left: 10px;
+    }
+
+    .btn-login:hover {
+      background-color: #0077b6;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero-packages {
+      background: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-packages::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #00d4ff;
+    }
+
+    .hero-text p {
+      color: #dcdcdc;
+      font-size: 1.2rem;
+    }
+
+    /* Packages */
+    .packages {
+      padding: 80px 0;
+    }
+
+    .packages h2 {
+      font-family: 'Playfair Display', serif;
+      color: #00d4ff;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      border: none;
+      background-color: #111827;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+    }
+
+    .card-img-top {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+
+    .card-body {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card-title {
+      color: #00d4ff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .duration {
+      color: #ccc;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn-book {
+      background-color: #00d4ff;
+      color: #000;
+      font-weight: 500;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-book:hover {
+      background-color: #009ec0;
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: #ccc;
+      padding: 50px 0 20px;
+    }
+
+    footer h5 {
+      color: #00d4ff;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #00d4ff;
+    }
+
+    .social-icons a {
+      color: #00d4ff;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: #00b4d8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid #222;
+      padding-top: 15px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="home.html">
+        <img src="logo.jpg" alt="TravelExplorer Logo">
+        TravelExplorer
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link active" href="packages.html">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+          <li class="nav-item">
+            <a href="login.html" class="btn btn-login">Login / Sign Up</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-packages">
+    <div class="hero-text">
+      <h1>Our Travel Packages</h1>
+      <p>Explore premium journeys crafted just for you.</p>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section class="packages container">
+    <h2>Featured Packages</h2>
+    <div class="row g-4">
+
+      <!-- Package Cards -->
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Paris">
+          <div class="card-body">
+            <h5 class="card-title">Paris Getaway</h5>
+            <p class="price">$1,499 / person</p>
+            <p class="duration">5 Days • 4 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Maldives">
+          <div class="card-body">
+            <h5 class="card-title">Maldives Escape</h5>
+            <p class="price">$2,299 / person</p>
+            <p class="duration">6 Days • 5 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://media.istockphoto.com/id/1345059895/photo/alley-of-memories.jpg?s=2048x2048&w=is&k=20&c=-hCday5iL-O7xa0lsdsuD0rTUgFMmFo19H1SpsWVhMs=" class="card-img-top" alt="Tokyo">
+          <div class="card-body">
+            <h5 class="card-title">Tokyo Discovery</h5>
+            <p class="price">$1,799 / person</p>
+            <p class="duration">7 Days • 6 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://media.istockphoto.com/id/1167975236/photo/the-statue-of-liberty-over-the-scene-of-new-york-cityscape-river-side-which-location-is-lower.jpg?s=2048x2048&w=is&k=20&c=kI3yFcg6JYU0DklNJG3I46gx1lg_rFWJ388dvaHokXs=" class="card-img-top" alt="New York">
+          <div class="card-body">
+            <h5 class="card-title">New York Highlights</h5>
+            <p class="price">$1,999 / person</p>
+            <p class="duration">5 Days • 4 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg" class="card-img-top" alt="Bali">
+          <div class="card-body">
+            <h5 class="card-title">Bali Bliss</h5>
+            <p class="price">$1,499 / person</p>
+            <p class="duration">6 Days • 5 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/2064827/pexels-photo-2064827.jpeg" class="card-img-top" alt="Rome">
+          <div class="card-body">
+            <h5 class="card-title">Rome Adventure</h5>
+            <p class="price">$1,599 / person</p>
+            <p class="duration">5 Days • 4 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/51809/pexels-photo-51809.jpeg" class="card-img-top" alt="Cape Town">
+          <div class="card-body">
+            <h5 class="card-title">Cape Town Explorer</h5>
+            <p class="price">$1,899 / person</p>
+            <p class="duration">6 Days • 5 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg" class="card-img-top" alt="Santorini">
+          <div class="card-body">
+            <h5 class="card-title">Santorini Serenity</h5>
+            <p class="price">$1,799 / person</p>
+            <p class="duration">5 Days • 4 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg" class="card-img-top" alt="Kyoto">
+          <div class="card-body">
+            <h5 class="card-title">Kyoto Heritage Tour</h5>
+            <p class="price">$1,699 / person</p>
+            <p class="duration">6 Days • 5 Nights</p>
+            <a href="booking.html" class="btn-book">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5>TravelExplorer</h5>
+          <p>Explore the world’s most beautiful places with trusted travel experiences curated for every explorer.</p>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="booking.html">Booking</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>More</h5>
+          <ul class="list-unstyled">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="login.html">Login / Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2025 TravelExplorer. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

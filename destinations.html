@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations | TravelExplorer</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #f5f5f5;
+      background-color: #0a0a0f;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+      padding: 0.8rem 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+    }
+
+    .navbar-nav .nav-link {
+      color: #fff;
+      margin: 0 6px;
+      transition: color 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #00d4ff;
+    }
+
+    .btn-login {
+      background-color: #00d4ff;
+      color: #000;
+      font-weight: 500;
+      border-radius: 30px;
+      padding: 6px 16px;
+      transition: all 0.3s;
+      margin-left: 10px;
+    }
+
+    .btn-login:hover {
+      background-color: #0077b6;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero-destinations {
+      background: url('https://media.istockphoto.com/id/1299129597/photo/family-sitting-on-chairs-and-having-fun-together-by-the-beautiful-lake.jpg?b=1&s=612x612&w=0&k=20&c=2pHWi72l1-3vg2p1e6buPJic3-zbDG1Ssd2wawzOG4U=') center/cover no-repeat;
+      height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-destinations::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #00d4ff;
+      font-weight: 700;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #dcdcdc;
+    }
+
+    /* Destinations Section */
+    .destinations {
+      padding: 80px 0;
+    }
+
+    .destinations h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      color: #00d4ff;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background-color: #111827;
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-title {
+      color: #00d4ff;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      color: #ccc;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: #ccc;
+      padding: 50px 0 20px;
+    }
+
+    footer h5 {
+      color: #00d4ff;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #00d4ff;
+    }
+
+    .social-icons a {
+      color: #00d4ff;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: #00b4d8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid #222;
+      padding-top: 15px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="home.html">
+        <img src="logo.jpg" alt="TravelExplorer Logo">
+        TravelExplorer
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+          <li class="nav-item">
+            <a href="login.html" class="btn btn-login">Login / Sign Up</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-destinations">
+    <div class="hero-text">
+      <h1>Explore Breathtaking Destinations</h1>
+      <p>Handpicked locations to create memories that last forever.</p>
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <section class="destinations container">
+    <h2>Top Picks For You</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Paris">
+          <div class="card-body">
+            <h5 class="card-title">Paris, France</h5>
+            <p class="card-text">A city of romance, fashion, and art — discover the magic of Parisian charm.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg" alt="Bali">
+          <div class="card-body">
+            <h5 class="card-title">Bali, Indonesia</h5>
+            <p class="card-text">Sun-kissed beaches, tropical forests, and spiritual serenity await you.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://media.istockphoto.com/id/1345059895/photo/alley-of-memories.jpg?s=2048x2048&w=is&k=20&c=-hCday5iL-O7xa0lsdsuD0rTUgFMmFo19H1SpsWVhMs=" alt="Tokyo">
+          <div class="card-body">
+            <h5 class="card-title">Tokyo, Japan</h5>
+            <p class="card-text">The futuristic capital blending neon cityscapes with deep cultural roots.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/290386/pexels-photo-290386.jpeg" alt="New York">
+          <div class="card-body">
+            <h5 class="card-title">New York, USA</h5>
+            <p class="card-text">From Times Square to Central Park — experience the pulse of The Big Apple.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/2064827/pexels-photo-2064827.jpeg" alt="Italy">
+          <div class="card-body">
+            <h5 class="card-title">Rome, Italy</h5>
+            <p class="card-text">Step back in time exploring ancient ruins and timeless architecture.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.pexels.com/photos/51809/pexels-photo-51809.jpeg" alt="Cape Town">
+          <div class="card-body">
+            <h5 class="card-title">Cape Town, South Africa</h5>
+            <p class="card-text">Breathtaking coastlines and Table Mountain views you’ll never forget.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5>TravelExplorer</h5>
+          <p>Explore the world’s most beautiful places with trusted travel experiences curated for every explorer.</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/NationalGeographicTravel" target="_blank"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/travelandleisure/" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://twitter.com/TravelLeisure" target="_blank"><i class="bi bi-twitter"></i></a>
+            <a href="https://www.youtube.com/watch?v=dZgVxmf6jkA" target="_blank"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="team.html">Team</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>More</h5>
+          <ul class="list-unstyled">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="login.html">Login / Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 TravelExplorer. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
